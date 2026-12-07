@@ -9,8 +9,8 @@ Not available here: unused dependencies — no Python manifest; coverage — not
 ## Project workflow
 <!-- project-workflow: recorded 2026-11-26 by /kick-off -->
 - Review: local
-- Plan approval: ask - before editing code, show a short plan (what changes, in which files,
-  which tests prove it) and wait for the user's yes. OpenSpec apply skills skip this: the
-  change is the approved plan. A session that cannot ask (`claude -p`, CI, a subagent)
-  states the plan and goes on.
+- Plan approval: ask - before editing code, show a short plan (outcome; how it will be solved,
+  in plain words and without file or test lists; time estimate; open questions) and wait for
+  the user's yes. OpenSpec apply skills skip this: the change is the approved plan. A
+  session that cannot ask (`claude -p`, CI, a subagent) states the plan and goes on.
 - Jira: off
