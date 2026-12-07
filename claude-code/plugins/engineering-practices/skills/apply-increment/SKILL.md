@@ -25,7 +25,8 @@ Requirements: the `openspec` CLI, a clean working tree, and either the `/push` s
    `# apply-increment: declined` to the file so this step stays silent). Do not edit the file
    without the answer, and write neither the snippet nor the marker before step 6 has created
    the branch, so the clean-tree check passes and the edit lands in this increment's commit.
-   With the entry in place, plain `/opsx:apply` also reads it, and `/opsx:propose` shapes new task lists into increments from the start.
+   With the entry in place, plain `/opsx:apply` also reads it, and `/opsx:propose` shapes new
+   task lists into increments from the start.
 
    ```yaml
    rules:
