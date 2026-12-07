@@ -89,8 +89,8 @@ Requirements: the `openspec` CLI, a clean working tree, and either the `/push` s
 6. **Branch.** The working tree must be clean; if it is not, stop and say what is pending.
    On the default branch, create `<type>/<change>-<k>-<slug>` from it. On another branch, stay
    on it and say so. Now write what earlier steps held back, if any: the config edit agreed in
-   step 2, the regrouping agreed in step 4, and the `Jira:` line from step 5. Baseline the tests once (`## Maintenance toolbox` in CLAUDE.md, else the
-   project's usual command) so a later failure is attributable to this increment.
+   step 2, the regrouping agreed in step 4, and the `Jira:` line from step 5. Baseline the
+   tests once (`## Maintenance toolbox` in CLAUDE.md, else the project's usual command) so a later failure is attributable to this increment.
 
 7. **Implement the group and nothing else.** Follow `/opsx:apply`'s guardrails per task:
    pause on ambiguity, surface added scope instead of absorbing it, tick `- [ ]` → `- [x]` only
