@@ -9,13 +9,25 @@ Drive a branch from "ready locally" to "PR ready to merge", using an automated c
 review as the quality gate: GitHub Copilot where it is available, the local
 `/code-review` skill where it is not. The user merges manually — never merge.
 
-## Preconditions (stop if not met)
+## Preconditions
 
-1. **Not on the main branch.** Check with `git branch --show-current`. If the branch
-   is `main` (or `master`), STOP and tell the user to create a feature branch first.
-2. **No uncommitted changes.** Check with `git status --porcelain`. If there is ANY
-   output (staged, unstaged, or untracked files), STOP immediately and tell the user
-   they must commit (or stash/clean) first. Do NOT commit on their behalf at this stage.
+1. **Not on the main branch.** Check with `git branch --show-current`. If the branch is
+   `main` (or `master`), ask the user whether to move their work to a new branch, and name
+   the branch you would create: `<type>/<short-slug>` from the change, matching the repo's
+   existing branch names. The work is the uncommitted changes plus any commits on main
+   that `origin/main` does not have (`git log origin/main..HEAD`); list those commits in the
+   question. If the user says yes, run `git switch -c <branch>`, which carries the
+   uncommitted changes along, and then, only if there were such commits,
+   `git branch -f main origin/main` so main no longer holds them. If the user says no, or
+   the session cannot ask, STOP: nothing is ever committed or pushed to main.
+2. **Commit what is not committed.** Check with `git status --porcelain`. If there is any
+   output (staged, unstaged, or untracked files), commit all of it as one commit:
+   - Before staging, STOP and ask if any file looks like a secret: `.env*`, `*.pem`,
+     `*.key`, `id_rsa*`, `credentials*`, `secrets*`, or a token in the diff. Commit only
+     after the user says so, and leave out the files they exclude.
+   - Stage with `git add -A`, and write the message in the style of `git log --oneline -10`:
+     a subject that names the change, then the attribution trailer the session requires.
+   - Tell the user in one line what was committed (the subject and the file count).
 
 ## Step 0 — Self-review before the first push
 
