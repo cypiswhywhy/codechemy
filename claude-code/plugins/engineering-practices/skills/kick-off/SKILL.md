@@ -17,7 +17,7 @@ behaves without this skill. So no other skill needs `/kick-off` to have run.
 |---|---|---|---|
 | `Review` | `copilot`, `local` | `copilot` | `/push`: `local` skips Copilot and runs the one-pass local `/code-review` |
 | `Plan approval` | `auto`, `ask` | `auto` | every session outside the OpenSpec apply skills, `/frame` |
-| `Jira` | `off`, or a project key with its status names | `off` | `/apply-increment`, `/push`, `/apply-all-increments` |
+| `Jira` | `off`, or a project key with its status names | `off` | every session outside the OpenSpec apply skills, `/apply-increment`, `/push`, `/apply-all-increments` |
 
 Do not ask what the repo answers. An `openspec/` directory means the project uses OpenSpec; the
 skills that care detect it themselves, so it is reported, not recorded.
@@ -53,8 +53,8 @@ skills that care detect it themselves, so it is reported, not recorded.
      current status plus its transitions, across a few issues. With no issues, the user types
      the names.
    - Ask one more `AskUserQuestion` call: the project key, and which status means each of
-     `start` (work begun), `review` (PR open) and `done` (every increment merged). Propose the
-     closest names, such as `In Progress`, `In Review`, `Done`.
+     `start` (work begun), `review` (PR open) and `done` (the work merged, or finished without a
+     PR). Propose the closest names, such as `In Progress`, `In Review`, `Done`.
 
 5. **Write the section.** Append it to the chosen file, or replace it in place, using this
    shape and nothing longer. Write every line, defaults included, so the reader sees each
@@ -68,12 +68,21 @@ skills that care detect it themselves, so it is reported, not recorded.
      in plain words and without file or test lists; time estimate; open questions) and wait for
      the user's yes. OpenSpec apply skills skip this: the change is the approved plan. A
      session that cannot ask (`claude -p`, CI, a subagent) states the plan and goes on.
-   - Jira: PROJ - start "In Progress", review "In Review", done "Done"
+   - Jira: PROJ - start "In Progress", review "In Review", done "Done". A session working on a
+     ticket takes its key from the user, else, off the default branch, from the branch name or
+     `git log <default>..HEAD`; only `PROJ-<n>` counts, and none found means leave Jira alone.
+     At its first code edit it moves the ticket to start, unless it is at start, review or done
+     already. As its last step it moves it to done, or to review while a PR awaits merge; when
+     the user then says that PR is merged, check `gh pr view <n> --json state` reads `MERGED`
+     and move it to done. A ticket named in an OpenSpec change's `proposal.md` is moved to done
+     only by the apply skills. If the Atlassian tools are not connected, say so once and go on.
+     The OpenSpec apply skills and `/push` move tickets themselves.
    ```
 
    With `Plan approval: auto`, the line is just `- Plan approval: auto`; with Jira off,
-   `- Jira: off`. The `ask` line carries its own instruction because the section is loaded into
-   every session, where it is the only thing that makes the session wait.
+   `- Jira: off`. The `ask` and Jira lines carry their own instructions because the section is
+   loaded into every session, where they are the only thing that makes a plain session wait
+   or move a ticket.
 
 6. **Finish.** List the recorded values, the file, and what was detected. Leave the edit in the
    working tree unless the user's workflow commits CLAUDE.md changes as a matter of course.

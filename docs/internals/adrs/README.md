@@ -37,3 +37,4 @@ What this makes easy, what it makes hard, and what it rules out.
 | [0009](0009-measure-the-sessions-change-not-the-branch.md) | Measure the session's change, not the branch | Accepted | 2026-10-12 |
 | [0010](0010-project-workflow-section-in-claude-md.md) | Record per-project workflow choices in a CLAUDE.md section | Accepted | 2026-11-24 |
 | [0011](0011-record-framed-decisions-in-an-adr.md) | Record every framed decision in an ADR | Accepted | 2026-11-26 |
+| [0012](0012-any-session-moves-its-jira-ticket.md) | Any session that works on a Jira ticket moves its status | Accepted | 2026-12-07 |
