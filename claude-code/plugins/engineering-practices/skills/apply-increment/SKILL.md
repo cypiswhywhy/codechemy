@@ -58,8 +58,10 @@ Requirements: the `openspec` CLI, a clean working tree, and either the `/push` s
    has no groups, or the next group holds more than one piece of value (two features, unrelated
    subsystems), or less than one (its value only works once a later group lands), propose a
    regrouping of the *tasks file only* (no code), splitting or merging groups; show it, and
-   apply it when the user agrees. Size is not a seam: a large group that delivers one piece of
-   value stays one increment. Never regroup silently. Announce
+   when the user agrees, write it to the tasks file only once step 6 has created the branch, so
+   the clean-tree check passes and the regrouping lands in this increment's commit. Size is not
+   a seam: a large group that delivers one piece of value stays one increment. Never regroup
+   silently. Announce
    `Increment k/m: <group name> (t tasks)`.
 
 5. **Jira ticket**, only when the project's `## Project workflow` (CLAUDE.md or
@@ -84,7 +86,8 @@ Requirements: the `openspec` CLI, a clean working tree, and either the `/push` s
 
 6. **Branch.** The working tree must be clean; if it is not, stop and say what is pending.
    On the default branch, create `<type>/<change>-<k>-<slug>` from it. On another branch, stay
-   on it and say so. Baseline the tests once (`## Maintenance toolbox` in CLAUDE.md, else the
+   on it and say so. Now write the regrouping agreed in step 4 and the `Jira:` line from step 5,
+   if any. Baseline the tests once (`## Maintenance toolbox` in CLAUDE.md, else the
    project's usual command) so a later failure is attributable to this increment.
 
 7. **Implement the group and nothing else.** Follow `/opsx:apply`'s guardrails per task:
