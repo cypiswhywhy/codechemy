@@ -23,9 +23,9 @@ Requirements: the `openspec` CLI, a clean working tree, and either the `/push` s
    `operations.apply.guidance` entry mentioning "one task group per run", show the user the
    snippet below and ask a single question: add it, skip for now, or never (then add
    `# apply-increment: declined` to the file so this step stays silent). Do not edit the file
-   without the answer, and do not write it before step 6 has created the branch, so the
-   clean-tree check passes and the edit lands in this increment's commit. With the entry in place, plain `/opsx:apply` also reads it, and
-   `/opsx:propose` shapes new task lists into increments from the start.
+   without the answer, and write neither the snippet nor the marker before step 6 has created
+   the branch, so the clean-tree check passes and the edit lands in this increment's commit.
+   With the entry in place, plain `/opsx:apply` also reads it, and `/opsx:propose` shapes new task lists into increments from the start.
 
    ```yaml
    rules:
