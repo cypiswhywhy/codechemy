@@ -25,3 +25,6 @@ Tallies recurring classes of mistake caught in code review. One `##` section per
 
 ## Checking against where the branch started instead of where main is now
 - 2026-11-26, https://github.com/cypiswhywhy/codechemy/pull/26 - version guard read the merge-base's version, so two branches could ship the same bump
+
+## An instruction that changes outside state without bounding its input or checking the current state
+- 2026-12-07, https://github.com/cypiswhywhy/codechemy/pull/32 - Jira rule read keys from all history, moved tickets backward, trusted `gh pr view` without checking MERGED
