@@ -53,8 +53,8 @@ skills that care detect it themselves, so it is reported, not recorded.
      current status plus its transitions, across a few issues. With no issues, the user types
      the names.
    - Ask one more `AskUserQuestion` call: the project key, and which status means each of
-     `start` (work begun), `review` (PR open) and `done` (the work merged, or finished without a PR). Propose the
-     closest names, such as `In Progress`, `In Review`, `Done`.
+     `start` (work begun), `review` (PR open) and `done` (the work merged, or finished without a
+     PR). Propose the closest names, such as `In Progress`, `In Review`, `Done`.
 
 5. **Write the section.** Append it to the chosen file, or replace it in place, using this
    shape and nothing longer. Write every line, defaults included, so the reader sees each
@@ -69,11 +69,14 @@ skills that care detect it themselves, so it is reported, not recorded.
      the user's yes. OpenSpec apply skills skip this: the change is the approved plan. A
      session that cannot ask (`claude -p`, CI, a subagent) states the plan and goes on.
    - Jira: PROJ - start "In Progress", review "In Review", done "Done". A session working on a
-     ticket (a key the user names, else one in the branch name or its commits; none found means
-     leave Jira alone) moves it to start when the work begins. As its last step it moves it to
-     done, or to review while a PR awaits merge; when the user then says the PR is merged, check
-     with `gh pr view` and move it to done. Skip a move to the status it is already in. The
-     OpenSpec apply skills and `/push` move tickets themselves.
+     ticket takes its key from the user, else, off the default branch, from the branch name or
+     `git log <default>..HEAD`; only `PROJ-<n>` counts, and none found means leave Jira alone.
+     At its first code edit it moves the ticket to start, unless it is at start, review or done
+     already. As its last step it moves it to done, or to review while a PR awaits merge; when
+     the user then says that PR is merged, check `gh pr view <n> --json state` reads `MERGED`
+     and move it to done. A ticket named in an OpenSpec change's `proposal.md` is moved to done
+     only by the apply skills. If the Atlassian tools are not connected, say so once and go on.
+     The OpenSpec apply skills and `/push` move tickets themselves.
    ```
 
    With `Plan approval: auto`, the line is just `- Plan approval: auto`; with Jira off,
