@@ -64,10 +64,10 @@ skills that care detect it themselves, so it is reported, not recorded.
    ## Project workflow
    <!-- project-workflow: recorded YYYY-MM-DD by /kick-off -->
    - Review: copilot
-   - Plan approval: ask - before editing code, show a short plan (what changes, in which files,
-     which tests prove it) and wait for the user's yes. OpenSpec apply skills skip this: the
-     change is the approved plan. A session that cannot ask (`claude -p`, CI, a subagent)
-     states the plan and goes on.
+   - Plan approval: ask - before editing code, show a short plan (outcome; how it will be solved,
+     in plain words and without file or test lists; time estimate; open questions) and wait for
+     the user's yes. OpenSpec apply skills skip this: the change is the approved plan. A
+     session that cannot ask (`claude -p`, CI, a subagent) states the plan and goes on.
    - Jira: PROJ - start "In Progress", review "In Review", done "Done"
    ```
 
