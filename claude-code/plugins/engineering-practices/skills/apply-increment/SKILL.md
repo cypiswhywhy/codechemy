@@ -23,8 +23,10 @@ Requirements: the `openspec` CLI, a clean working tree, and either the `/push` s
    `operations.apply.guidance` entry mentioning "one task group per run", show the user the
    snippet below and ask a single question: add it, skip for now, or never (then add
    `# apply-increment: declined` to the file so this step stays silent). Do not edit the file
-   without the answer. With the entry in place, plain `/opsx:apply` also reads it, and
-   `/opsx:propose` shapes new task lists into increments from the start.
+   without the answer, and write neither the snippet nor the marker before step 6 has created
+   the branch, so the clean-tree check passes and the edit lands in this increment's commit.
+   With the entry in place, plain `/opsx:apply` also reads it, and `/opsx:propose` shapes new
+   task lists into increments from the start.
 
    ```yaml
    rules:
@@ -86,9 +88,10 @@ Requirements: the `openspec` CLI, a clean working tree, and either the `/push` s
 
 6. **Branch.** The working tree must be clean; if it is not, stop and say what is pending.
    On the default branch, create `<type>/<change>-<k>-<slug>` from it. On another branch, stay
-   on it and say so. Now write the regrouping agreed in step 4 and the `Jira:` line from step 5,
-   if any. Baseline the tests once (`## Maintenance toolbox` in CLAUDE.md, else the
-   project's usual command) so a later failure is attributable to this increment.
+   on it and say so. Now write what earlier steps held back, if any: the config edit agreed in
+   step 2, the regrouping agreed in step 4, and the `Jira:` line from step 5. Baseline the
+   tests once (`## Maintenance toolbox` in CLAUDE.md, else the project's usual command) so a
+   later failure is attributable to this increment.
 
 7. **Implement the group and nothing else.** Follow `/opsx:apply`'s guardrails per task:
    pause on ambiguity, surface added scope instead of absorbing it, tick `- [ ]` → `- [x]` only
