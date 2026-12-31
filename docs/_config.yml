@@ -1,0 +1,12 @@
+title: Codechemy
+description: >-
+  Claude Code plugin that holds every session to the same engineering practices,
+  with skills for code review, pull requests and repository maintenance.
+url: https://cypiswhywhy.github.io
+baseurl: /codechemy
+repository: cypiswhywhy/codechemy
+plugins:
+  - jekyll-sitemap
+# index.md is the site's home page; README.md is the same index for readers on GitHub.
+exclude:
+  - /README.md
