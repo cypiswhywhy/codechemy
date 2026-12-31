@@ -28,3 +28,6 @@ Tallies recurring classes of mistake caught in code review. One `##` section per
 
 ## An instruction that changes outside state without bounding its input or checking the current state
 - 2026-12-07, https://github.com/cypiswhywhy/codechemy/pull/32 - Jira rule read keys from all history, moved tickets backward, trusted `gh pr view` without checking MERGED
+
+## A dependency version pinned from memory without checking its advisories
+- 2026-12-31, https://github.com/cypiswhywhy/codechemy/pull/33 - site layout loaded Mermaid 11.4.1, which has 9 published advisories
