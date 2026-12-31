@@ -5,6 +5,9 @@ description: >-
 url: https://cypiswhywhy.github.io
 baseurl: /codechemy
 repository: cypiswhywhy/codechemy
+# Proves to Google Search Console that we own the site; removing it ends the verification.
+webmaster_verifications:
+  google: "4QySRTrpy67fjST_MCb1KKi1Hadbu-J_3gCiaz3Yebk"
 plugins:
   - jekyll-sitemap
 # index.md is the site's home page; README.md is the same index for readers on GitHub.
