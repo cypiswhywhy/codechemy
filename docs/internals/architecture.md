@@ -43,7 +43,7 @@ sequenceDiagram
     CC->>PR: SessionStart (JSON payload on stdin)
     PR-->>CC: practices text, unless the project opts out
     CC->>LS: SessionStart: session-start
-    LS-->>CC: records what is already pending; toolbox hint
+    LS-->>CC: records what is already pending, toolbox hint
     A->>CC: works, then tries to stop
     CC->>LS: Stop: stop
     alt a check fails and the session has nudges left
