@@ -74,3 +74,7 @@ decision record): [docs/internals/adrs/](docs/internals/adrs/README.md).
 ## Documentation
 
 Update the docs in the same change. Start at [docs/README.md](docs/README.md).
+
+GitHub Pages builds `docs/` on `main` into <https://cypiswhywhy.github.io/codechemy/>. Its home
+page is `docs/index.md`. Links to files outside `docs/` work there only under the folders that
+`docs/_layouts/default.html` rewrites to GitHub.
