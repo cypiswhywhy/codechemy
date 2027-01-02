@@ -31,6 +31,7 @@ Then restart Claude Code. Prerequisites, updating and uninstalling: [Install](us
 
 ## Documentation
 
+- [Visual overview](html/engineering-practices-briefing.html): what the plugin gives you, and its limits.
 - [Usage](usage/README.md): install it, turn it off for one project, set up Copilot review.
 - [Reference](reference/README.md): practices, hooks, skills, settings and `make` targets.
 - [Internals](internals/README.md): how the plugin is built, and the decisions behind it.
