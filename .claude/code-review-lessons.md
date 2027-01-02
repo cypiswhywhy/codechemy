@@ -31,3 +31,6 @@ Tallies recurring classes of mistake caught in code review. One `##` section per
 
 ## A dependency version pinned from memory without checking its advisories
 - 2026-12-31, https://github.com/cypiswhywhy/codechemy/pull/33 - site layout loaded Mermaid 11.4.1, which has 9 published advisories
+
+## Behaviour checked only at the sizes where it works
+- 2027-01-02, https://github.com/cypiswhywhy/codechemy/pull/35 - arrow keys tested only where every screen fit the window; Right stuck on taller ones

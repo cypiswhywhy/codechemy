@@ -12,7 +12,7 @@
     {
       "name": "engineering-practices",
       "source": "./claude-code/plugins/engineering-practices",
-      "description": "Understand before you change, leave the code smaller than you found it, ship small increments, work test-driven, be correct by construction: two hooks that hold every session to the contract, and eight skills for the work around the code."
+      "description": "Understand before you change, leave the code smaller than you found it, ship small increments, work test-driven, be correct by construction, keep prompts in files: two hooks that hold every session to the contract, and nine skills for the work around the code."
     }
   ]
 }
