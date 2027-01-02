@@ -282,7 +282,15 @@ addEventListener("keydown", (event) => {
   const boxes = screens.map((s) => s.getBoundingClientRect());
   const current = boxes.findLast((b) => b.top <= innerHeight / 2);
   const moreToRead = step > 0 ? current.bottom > innerHeight + 2 : current.top < -2;
-  if (moreToRead && current.height > innerHeight + 2) return;
+  if (moreToRead && current.height > innerHeight + 2) {
+    // The browser scrolls the page for the other keys, but not for Left and Right.
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      const left = step > 0 ? current.bottom - innerHeight : -current.top;
+      scrollBy({ top: step * Math.min(left, innerHeight * 0.85) });
+    }
+    return;
+  }
   // Where the page rests for each screen: centred, or at the edge you reach first when it is taller than the window.
   const end = document.documentElement.scrollHeight - innerHeight;
   const rests = boxes.map((b) => {
