@@ -5,7 +5,7 @@ silent in a project that opts out ([../usage/opt-out.md](../usage/opt-out.md)).
 
 | Event | Script | Does |
 |---|---|---|
-| `SessionStart` | `hooks/practices.py` | prints the [practices](practices.md) into the session |
+| `SessionStart` | `hooks/practices.py 1 2` and `2 2` | print the [practices](practices.md) into the session, half each |
 | `SessionStart` | `hooks/leave_it_smaller.py session-start` | records what is already pending, so the session answers for its own changes rather than earlier work; hints at `/maintenance-init-toolbox` |
 | `Stop` | `hooks/leave_it_smaller.py stop` | measures the change and may block the stop once |
 
@@ -14,6 +14,12 @@ silent in a project that opts out ([../usage/opt-out.md](../usage/opt-out.md)).
 Concatenates `practices/*.md` in name order behind a preamble that ranks them: the task's own
 requirements and the project's documented rules first, then these practices, which override
 Claude Code's conflicting defaults. Claude Code adds the output to the session's context.
+
+Claude Code [cuts a hook command's output](https://code.claude.com/docs/en/hooks) over 10,000
+characters down to a 2,000-character preview, so the practices are split over two commands, each
+with the preamble: `practices.py PART PARTS` prints one share. When `test_practices.py` reports a
+share over the limit, register one more part in `hooks.json`.
+
 Editing a practice takes effect in the next session.
 
 ## `leave-it-smaller` (`hooks/leave_it_smaller.py`)

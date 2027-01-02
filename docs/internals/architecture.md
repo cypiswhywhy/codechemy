@@ -25,7 +25,7 @@ flowchart LR
 
 | Directory | Loaded as | Role |
 |---|---|---|
-| `practices/*.md` | printed by a `SessionStart` hook, in name order | **the contract**: what the agent should do and why |
+| `practices/*.md` | printed by a `SessionStart` hook, in name order, split over two commands | **the contract**: what the agent should do and why |
 | `hooks/` | `hooks.json`, registered per event | **the nudge**: deterministic checks the agent cannot forget |
 | `skills/<name>/` | `/<name>` in any session | **the know-how**: procedures the agent runs when asked or hinted |
 
@@ -41,7 +41,7 @@ sequenceDiagram
     participant LS as leave_it_smaller.py
     participant A as agent
     CC->>PR: SessionStart (JSON payload on stdin)
-    PR-->>CC: practices text, unless the project opts out
+    PR-->>CC: practices text in two parts, unless the project opts out
     CC->>LS: SessionStart: session-start
     LS-->>CC: records what is already pending, toolbox hint
     A->>CC: works, then tries to stop

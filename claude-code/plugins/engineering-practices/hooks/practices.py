@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """SessionStart hook: put the engineering practices into every session's context.
 
-Reads `practices/*.md` in name order and writes them to stdout, which Claude Code adds to
-the session. This is the contract layer of the plugin: the rules the agent should hold for
-the whole session, stated as rules so they cost the context they are worth. A project whose
-CLAUDE.md carries OPT_OUT gets nothing from either hook.
+`practices.py PART PARTS` writes that share of `practices/*.md`, in name order, to stdout, which
+Claude Code adds to the session. hooks.json registers one command per part, because Claude Code
+cuts a command's output over 10,000 characters down to a preview. This is the contract layer of
+the plugin: the rules the agent should hold for the whole session, stated as rules so they cost
+the context they are worth. A project whose CLAUDE.md carries OPT_OUT gets nothing from either
+hook.
 """
 
 from __future__ import annotations
@@ -56,10 +58,12 @@ def read_payload() -> dict:
 def main() -> int:
     if OPT_OUT in project_instructions(read_payload().get("cwd") or os.getcwd()):
         return 0
+    part, parts = int(sys.argv[1]), int(sys.argv[2])
     bodies = [p.read_text().strip() for p in sorted(PRACTICES.glob("*.md"))]
     if not bodies:
         sys.exit(f"error: no practices/*.md in {PRACTICES}")
-    print("\n\n".join([PREAMBLE, *bodies]))
+    share = bodies[len(bodies) * (part - 1) // parts:len(bodies) * part // parts]
+    print("\n\n".join([PREAMBLE, *share]))
     return 0
 
 

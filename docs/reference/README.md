@@ -2,7 +2,7 @@
 
 Facts to look up, for anyone.
 
-- [practices.md](practices.md) — the eight practices the plugin prints into every session.
+- [practices.md](practices.md) — the nine practices the plugin prints into every session.
 - [hooks.md](hooks.md) — what each hook does, when the Stop hook blocks, and its settings.
 - [skills.md](skills.md) — the nine skills, and the `/push` review loop.
 - [copilot-templates.md](copilot-templates.md) — the Copilot review instruction templates.

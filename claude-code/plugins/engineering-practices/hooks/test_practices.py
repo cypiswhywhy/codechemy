@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Tests for practices.py. Run: python3 test_practices.py
 
-The hook is driven the way Claude Code drives it: a JSON payload on stdin, stdout becomes
-the session's added context.
+The hook is driven the way Claude Code drives it: each command registered in hooks.json gets a
+JSON payload on stdin, and its stdout becomes the session's added context.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -15,24 +16,36 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HOOK = HERE / "practices.py"
+COMMANDS = [hook["command"]
+            for group in json.loads((HERE / "hooks.json").read_text())["hooks"]["SessionStart"]
+            for hook in group["hooks"] if "practices.py" in hook["command"]]
+# Claude Code replaces a longer output with a 2,000-character preview: https://code.claude.com/docs/en/hooks
+OUTPUT_LIMIT = 10_000
 PRACTICES = sorted((HERE.parent / "practices").glob("*.md"))
 
 
+def outputs(payload: str) -> list[str]:
+    env = {**os.environ, "CLAUDE_PLUGIN_ROOT": str(HERE.parent)}
+    procs = [subprocess.run(command, shell=True, input=payload, capture_output=True, text=True, env=env, check=False)
+             for command in COMMANDS]
+    for proc in procs:
+        assert proc.returncode == 0, proc.stderr
+    return [proc.stdout for proc in procs]
+
+
 def run(cwd: Path = HERE) -> str:
-    proc = subprocess.run(
-        [sys.executable, str(HOOK)], input=json.dumps({"cwd": str(cwd)}),
-        capture_output=True, text=True, check=False,
-    )
-    assert proc.returncode == 0, proc.stderr
-    return proc.stdout
+    return "".join(outputs(json.dumps({"cwd": str(cwd)})))
 
 
 class PracticesCase(unittest.TestCase):
-    def test_emits_every_practice_in_full(self) -> None:
+    def test_each_command_stays_under_the_size_claude_code_cuts_at(self) -> None:
+        for output in outputs("{}"):
+            self.assertLess(len(output), OUTPUT_LIMIT)
+
+    def test_emits_each_practice_once(self) -> None:
         output = run()
         for practice in PRACTICES:
-            self.assertIn(practice.read_text().strip(), output)
+            self.assertEqual(output.count(practice.read_text().strip()), 1, practice.name)
 
     def test_orders_practices_by_filename(self) -> None:
         output = run()
@@ -43,9 +56,9 @@ class PracticesCase(unittest.TestCase):
         self.assertIn("override claude code's default behaviour", run().lower())
 
     def test_ranks_the_task_and_project_rules_above_the_practices(self) -> None:
-        preamble = run().split("\n\n", 1)[0].lower()
-        self.assertIn("the task's own requirements and the project's documented rules come first",
-                      preamble)
+        for output in outputs("{}"):
+            self.assertIn("the task's own requirements and the project's documented rules come first",
+                          output.split("\n\n", 1)[0].lower())
 
     def test_a_project_opting_out_gets_no_practices(self) -> None:
         for claude_md in ("CLAUDE.md", ".claude/CLAUDE.md"):
@@ -62,9 +75,7 @@ class PracticesCase(unittest.TestCase):
             self.assertEqual(run(Path(tmp) / "sub"), "")
 
     def test_a_payload_that_is_not_an_object_still_gets_the_practices(self) -> None:
-        proc = subprocess.run([sys.executable, str(HOOK)], input='"x"', capture_output=True, text=True)
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertIn(PRACTICES[0].read_text().strip(), proc.stdout)
+        self.assertIn(PRACTICES[0].read_text().strip(), outputs('"x"')[0])
 
 
 if __name__ == "__main__":

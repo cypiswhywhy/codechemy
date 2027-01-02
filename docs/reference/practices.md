@@ -38,6 +38,10 @@ full text, this page is the index.
   code and trust it inside; propagate errors with context and never swallow one; name shared
   state before creating it; make anything reachable twice safe twice; release on the error path;
   keep untrusted input out of interpreters and credentials out of logs.
+- [**37-prompts-in-files.md**](../../claude-code/plugins/engineering-practices/practices/37-prompts-in-files.md): for code that sends prompts to a language model. One
+  versioned text file per prompt in `prompts/`, reached through a typed function that returns
+  plain strings; a missing variable raises; new wording is a new version, held by a test and
+  used as the cache key ([ADR 0013](../internals/adrs/0013-keep-prompts-in-versioned-files.md)).
 - [**40-say-less.md**](../../claude-code/plugins/engineering-practices/practices/40-say-less.md): comments carry the *why* only; one-line docstrings stating the contract,
   none at all where the name and signature already say it; length only for a reason outside the
   code; no change narration, `TODO`s or commented-out code; match the density of the file.
